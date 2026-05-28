@@ -154,14 +154,14 @@ export default function GamePage() {
       {/* ── TOP RIGHT: controls ── */}
       <div style={{ position:"absolute", top:16, right:16, zIndex:10, ...HUD_PANEL }}>
         <div style={{ fontSize:10, opacity:0.45, letterSpacing:2, marginBottom:8 }}>CONTROLS</div>
-        <div style={{ fontSize:12, lineHeight:"1.8" }}>
-          <div>W / ↑ &nbsp;— Forward</div>
-          <div>S / ↓ &nbsp;— Back</div>
-          <div>A / ← &nbsp;— Left</div>
-          <div>D / → &nbsp;— Right</div>
-          <div style={{ color:"#38bdf8" }}>Q &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Fly UP ↑</div>
-          <div style={{ color:"#38bdf8" }}>E &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Fly DOWN ↓</div>
-          <div style={{ color:"#4ade80", fontWeight:"bold", marginTop:4 }}>
+        <div style={{ fontSize:12, lineHeight:"1.9" }}>
+          <div style={{ opacity:0.4, fontSize:10, letterSpacing:1, marginBottom:2 }}>RIGHT HAND</div>
+          <div>↑ / ↓ &nbsp;— Forward / Back</div>
+          <div>← / → &nbsp;— Turn left / right</div>
+          <div style={{ opacity:0.4, fontSize:10, letterSpacing:1, marginTop:6, marginBottom:2 }}>LEFT HAND</div>
+          <div style={{ color:"#38bdf8" }}>W / S &nbsp;— Fly up / down</div>
+          <div style={{ color:"#a78bfa" }}>A / D &nbsp;— Strafe left / right</div>
+          <div style={{ color:"#4ade80", fontWeight:"bold", marginTop:6 }}>
             SPACE — Fire 🔫
           </div>
         </div>

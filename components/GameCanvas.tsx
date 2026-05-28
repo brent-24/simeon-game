@@ -534,36 +534,55 @@ export default function GameCanvas({
       frameTime += 0.016;
 
       // ── PLAYER MOVEMENT ──────────────────────────────────
-      // A/D now ROTATE the ship (yaw) so you can always face enemies.
-      // W/S fly forward/backward in whatever direction you're facing.
-      // Think of it like a real fighter pilot turning to track a target!
+      //
+      // RIGHT HAND (Arrow keys):
+      //   ↑ / ↓  = fly forward / backward in the direction you're facing
+      //   ← / →  = TURN the ship left / right
+      //
+      // LEFT HAND (WASD):
+      //   W / S  = fly UP / DOWN  (altitude)
+      //   A / D  = STRAFE left / right (slide sideways without turning)
+      //
       let turning = 0;
+      let strafing = 0;
       let moved   = false;
 
-      // 🔄 A/D — TURN the ship left and right
-      if (keys["ArrowLeft"]  || keys["a"] || keys["A"]) { ship.rotation.y -= TURN_SPEED; turning = -1; moved=true; }
-      if (keys["ArrowRight"] || keys["d"] || keys["D"]) { ship.rotation.y += TURN_SPEED; turning =  1; moved=true; }
+      // 🔄 Arrow LEFT/RIGHT — TURN the ship
+      if (keys["ArrowLeft"])  { ship.rotation.y -= TURN_SPEED; turning = -1; moved=true; }
+      if (keys["ArrowRight"]) { ship.rotation.y += TURN_SPEED; turning =  1; moved=true; }
 
-      // 🚀 W/S — fly in the direction the ship is currently FACING
-      // Math.sin/cos of the rotation angle gives the X and Z components of "forward"
+      // 🚀 Arrow UP/DOWN — fly FORWARD / BACKWARD in facing direction
       const facingX = Math.sin(ship.rotation.y);
       const facingZ = Math.cos(ship.rotation.y);
-      if (keys["ArrowUp"]   || keys["w"] || keys["W"]) {
+      if (keys["ArrowUp"]) {
         ship.position.x += facingX * MOVE_SPEED; ship.position.z += facingZ * MOVE_SPEED; moved=true;
       }
-      if (keys["ArrowDown"] || keys["s"] || keys["S"]) {
+      if (keys["ArrowDown"]) {
         ship.position.x -= facingX * MOVE_SPEED; ship.position.z -= facingZ * MOVE_SPEED; moved=true;
       }
 
-      // ✈️ Q/E — fly UP and DOWN
-      if (keys["q"] || keys["Q"]) { ship.position.y += MOVE_SPEED; moved=true; }
-      if (keys["e"] || keys["E"]) { ship.position.y -= MOVE_SPEED; moved=true; }
+      // ✈️ W/S — fly UP and DOWN (altitude)
+      if (keys["w"] || keys["W"]) { ship.position.y += MOVE_SPEED; moved=true; }
+      if (keys["s"] || keys["S"]) { ship.position.y -= MOVE_SPEED; moved=true; }
+
+      // ↔️ A/D — STRAFE left / right (slide perpendicular to facing — no rotation)
+      // strafeX/Z is the direction 90° to the right of where you're facing
+      const strafeX =  Math.cos(ship.rotation.y);
+      const strafeZ = -Math.sin(ship.rotation.y);
+      if (keys["a"] || keys["A"]) {
+        ship.position.x -= strafeX * MOVE_SPEED; ship.position.z -= strafeZ * MOVE_SPEED;
+        moved=true; strafing = -1;
+      }
+      if (keys["d"] || keys["D"]) {
+        ship.position.x += strafeX * MOVE_SPEED; ship.position.z += strafeZ * MOVE_SPEED;
+        moved=true; strafing = 1;
+      }
 
       // Clamp altitude
       ship.position.y = Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, ship.position.y));
 
-      // Banking roll — ship tilts when turning, like a real fighter
-      const targetBank = turning === -1 ? 0.45 : turning === 1 ? -0.45 : 0;
+      // Banking roll — tilts when strafing (feels like a real fighter!)
+      const targetBank = strafing === -1 ? 0.45 : strafing === 1 ? -0.45 : 0;
       bankAngle += (targetBank - bankAngle) * 0.12;
       ship.rotation.z = bankAngle;
 
